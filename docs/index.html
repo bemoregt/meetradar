@@ -222,7 +222,7 @@
     <section class="features">
       <div class="feature">
         <h2>🎛️ 신호처리 기반 화자 분리</h2>
-        <p>무음 구간 검출(VAD) 후 구간별 MFCC·피치·스펙트럼 특징을 추출해 계층적 군집화로 화자를 자동 구분합니다. 신경망 모델이 없습니다.</p>
+        <p>신경망 모델 없이, 목소리의 음향적 특징을 분석해서 화자를 자동으로 구분합니다.</p>
       </div>
       <div class="feature">
         <h2>📊 화자별 10가지 순위</h2>
@@ -239,17 +239,10 @@
     </section>
 
     <div class="formula">
-      <h2>어떻게 동작하나요</h2>
-      <p>에너지(RMS) 기반 VAD로 말소리 구간을 찾고, 구간마다 MFCC·스펙트럼 중심·피치로 구성된 특징 벡터를 뽑습니다.</p>
-      <p>이 특징들을 코사인 거리 기반 계층적 군집화로 묶어 화자 수와 각 구간의 화자를 추정합니다 (화자 수는 실루엣 점수로 자동 선택).</p>
-      <p>이후 구간별 음량(dB)·음정(F0)·말하기 속도(에너지 피크 기반)를 화자별로 발언 시간 가중 평균 내서 10가지 항목의 1위·꼴찌를 카드로 보여줍니다.</p>
-    </div>
-
-    <div class="formula">
       <h2>TalkRadar와 무엇이 다른가요</h2>
       <table class="compare">
         <tr><th></th><th>meetRadar</th><th><a href="https://bemoregt.github.io/talkradar/">TalkRadar</a></th></tr>
-        <tr><td>화자 분리 방식</td><td>VAD + 신호처리 + 군집화</td><td>pyannote.audio (신경망)</td></tr>
+        <tr><td>화자 분리 방식</td><td>신호처리 기반</td><td>신경망(AI) 기반</td></tr>
         <tr><td>계정/토큰</td><td>불필요</td><td>Hugging Face 토큰 필요</td></tr>
         <tr><td>네트워크</td><td>완전 오프라인</td><td>최초 1회 모델 다운로드</td></tr>
         <tr><td>설치 용량</td><td>훨씬 작음</td><td>수 GB (torch 포함)</td></tr>
